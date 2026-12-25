@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сварочные работы и металлоизделия под заказ</title>
+<style>
+:root{
+  --dark:#17191d; --dark2:#22262b; --ink:#26292e;
+  --light:#f5f3ef; --line:#e2ddd4;
+  --accent:#ff8a1e; --accent-dark:#e06f00;
+  --steel:#8b9299; --ok:#3f8f4f;
+  --shadow:0 10px 30px rgba(20,22,26,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"PT Sans",Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--light)}
+section{scroll-margin-top:72px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.25}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-dark);font-weight:700;margin-bottom:8px}
+.sub{color:var(--steel);max-width:640px;margin-bottom:36px}
+.btn{display:inline-block;padding:13px 26px;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:.25s;font-family:inherit}
+.btn-solid{background:var(--accent);color:#1a1205}
+.btn-solid:hover{background:var(--accent-dark);transform:translateY(-2px)}
+.btn-ghost{border-color:currentColor;color:inherit;background:transparent}
+.btn-ghost:hover{background:rgba(255,138,30,.12);color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(23,25,29,.96);color:#eef0f2;backdrop-filter:blur(6px)}
+.nav{display:flex;align-items:center;gap:24px;max-width:1080px;margin:0 auto;padding:12px 20px}
+.logo{font-weight:700;letter-spacing:.08em;color:#fff;text-decoration:none;white-space:nowrap}
+.logo b{color:var(--accent)}
+.nav-links{display:flex;gap:22px;margin-left:auto}
+.nav-links a{color:#c9ced4;text-decoration:none;font-size:15px;transition:.2s}
+.nav-links a:hover{color:var(--accent)}
+.nav .btn{padding:9px 18px;font-size:14px}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* hero */
+.hero{background:var(--dark);color:#eef0f2;padding:84px 0 72px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 85% 20%,rgba(255,138,30,.14),transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:44px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(30px,5vw,46px);color:#fff;margin-bottom:16px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:#b9bfc6;max-width:520px;margin-bottom:28px}
+.hero .btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero .btn-ghost{color:#eef0f2}
+.hero-note{margin-top:26px;font-size:14px;color:#8b9299}
+.hero-art svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.hero-art{max-width:420px;margin:0 auto}}
+.hero-features{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid #2c3138}
+.hero-features span{font-size:14px;color:#9aa1a8;display:flex;align-items:center;gap:8px}
+.hero-features svg{flex:none}
+
+/* sections */
+.sect{padding:78px 0}
+.sect-dark{background:var(--dark2);color:#e7eaed}
+.sect-dark h2{color:#fff}
+.sect-dark .sub{color:#9aa1a8}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border-radius:10px;padding:26px 24px;box-shadow:var(--shadow);border-top:3px solid transparent;transition:.3s}
+.card:hover{transform:translateY(-5px);border-top-color:var(--accent)}
+.card .ic{width:52px;height:52px;margin-bottom:14px;color:var(--accent-dark)}
+.card .ic svg{width:100%;height:100%}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{font-size:15px;color:#5b6168}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.cards{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+.step{position:relative;padding:22px 18px 0;border-top:2px solid #3a4048}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:"PT Serif",Georgia,serif;font-size:38px;font-weight:700;color:var(--accent);display:block;line-height:1;margin-bottom:10px}
+.step h3{color:#fff;font-size:17px;margin-bottom:6px}
+.step p{font-size:14px;color:#9aa1a8}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.steps{grid-template-columns:1fr}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.about-grid .ic{color:var(--accent-dark)}
+.about-grid .ic svg{width:100%;height:auto}
+.about ul{list-style:none;margin-top:16px}
+.about li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid var(--line)}
+.about li::before{content:"";position:absolute;left:0;top:16px;width:16px;height:10px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(-45deg)}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+
+/* price */
+.table-wrap{overflow-x:auto;background:#fff;border-radius:10px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line);font-size:15px}
+th{background:var(--dark);color:#fff;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:none}
+td.price{font-weight:700;white-space:nowrap;color:var(--ink)}
+.price-note{font-size:13px;color:var(--steel);margin-top:12px}
+
+/* faq */
+details{background:#fff;border-radius:8px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+summary{padding:16px 20px;font-weight:700;cursor:pointer;list-style:none;position:relative;padding-right:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;border-right:2.5px solid var(--accent-dark);border-bottom:2.5px solid var(--accent-dark);transform:translateY(-70%) rotate(45deg);transition:.25s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{padding:0 20px 16px;font-size:15px;color:#5b6168}
+
+/* form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.field label{display:block;font-size:14px;font-weight:700;margin-bottom:6px;color:#c9ced4}
+.field input,.field textarea{width:100%;padding:12px 14px;border-radius:6px;border:1px solid #3a4048;background:#2b3037;color:#fff;font:inherit;font-size:16px;transition:.2s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+.field.full{grid-column:1/-1}
+.form-foot{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.form-hint{font-size:13px;color:#8b9299;max-width:320px}
+#result{grid-column:1/-1;background:rgba(63,143,79,.15);border:1px solid var(--ok);color:#bfe6c6;padding:14px 18px;border-radius:8px;font-size:15px;display:none}
+#result.show{display:block}
+#result button{margin-left:10px;background:none;border:1px solid #bfe6c6;color:#bfe6c6;padding:4px 12px;border-radius:5px;cursor:pointer;font:inherit;font-size:14px}
+#result button:hover{background:rgba(191,230,198,.15)}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr}}
+
+/* contacts */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+.contact{background:#fff;border-radius:10px;padding:24px;box-shadow:var(--shadow)}
+.contact .lbl{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--steel);margin-bottom:6px}
+.contact .val{font-size:18px;font-weight:700}
+.contact a{color:var(--accent-dark);text-decoration:none}
+@media(max-width:700px){.contact-grid{grid-template-columns:1fr}}
+
+footer{background:var(--dark);color:#7c838a;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* reveal animation */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .card,.btn,.btn-solid{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">СВАРКА <b>·</b> МЕТАЛЛ</a>
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#process">Как работаем</a>
+      <a href="#about">О мастере</a>
+      <a href="#price">Цены</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn btn-solid" href="#order">Оставить заявку</a>
+  </div>
+</header>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Сварочные работы · Металлоизделия</span>
+      <h1>Метал в надёжных руках: <span>варим, строим, монтируем</span></h1>
+      <p>Изготовление и монтаж металлических конструкций под заказ: ворота, навесы, ограждения, лестницы и изделия по вашим чертежам. От замера до готового объекта.</p>
+      <div class="btns">
+        <a class="btn btn-solid" href="#order">Заказать расчёт</a>
+        <a class="btn btn-ghost" href="#services">Смотреть услуги</a>
+      </div>
+      <div class="hero-features">
+        <span><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#ff8a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Выезд на замер и расчёт</span>
+        <span><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#ff8a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Изделия по чертежам и эскизам</span>
+        <span><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#ff8a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Оговариваем срок до начала работ</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="arc" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="22%" stop-color="#ffd9a0"/>
+            <stop offset="55%" stop-color="#ff8a1e" stop-opacity=".75"/>
+            <stop offset="100%" stop-color="#ff8a1e" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5b636c"/>
+            <stop offset="100%" stop-color="#343a41"/>
+          </linearGradient>
+        </defs>
+        <rect width="460" height="340" rx="14" fill="#22262b"/>
+        <!-- две пластины -->
+        <rect x="60" y="205" width="170" height="22" rx="4" fill="url(#metal)" transform="rotate(-8 145 216)"/>
+        <rect x="235" y="215" width="170" height="22" rx="4" fill="url(#metal)" transform="rotate(8 320 226)"/>
+        <!-- дуга -->
+        <circle cx="230" cy="200" r="60" fill="url(#arc)"/>
+        <circle cx="230" cy="200" r="14" fill="#ffffff"/>
+        <!-- искры -->
+        <g stroke="#ffb35e" stroke-width="2.4" stroke-linecap="round">
+          <line x1="230" y1="196" x2="150" y2="140"/><line x1="234" y1="196" x2="300" y2="126"/>
+          <line x1="226" y1="200" x2="120" y2="196"/><line x1="238" y1="200" x2="352" y2="190"/>
+          <line x1="230" y1="204" x2="176" y2="286"/><line x1="234" y1="204" x2="316" y2="278"/>
+        </g>
+        <g fill="#ffd9a0">
+          <circle cx="150" cy="140" r="3"/><circle cx="300" cy="126" r="3"/>
+          <circle cx="120" cy="196" r="3"/><circle cx="352" cy="190" r="3"/>
+          <circle cx="176" cy="286" r="3"/><circle cx="316" cy="278" r="3"/>
+          <circle cx="266" cy="152" r="2.4"/><circle cx="196" cy="248" r="2.4"/>
+        </g>
+        <!-- электрод -->
+        <line x1="234" y1="86" x2="230" y2="188" stroke="#8b9299" stroke-width="7" stroke-linecap="round"/>
+        <line x1="234" y1="86" x2="230" y2="188" stroke="#e7eaed" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section class="sect" id="services">
+  <div class="wrap">
+    <span class="kicker">Услуги</span>
+    <h2>Что я делаю</h2>
+    <p class="sub">Работаю как по готовым чертежам, так и по эскизу «на салфетке» — конструкцию продумаем вместе.</p>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="8" y="12" width="32" height="26" rx="2"/><path d="M16 12v26M32 12v26M24 24h.01"/><path d="M6 12h36" /></svg></div>
+        <h3>Ворота и калитки</h3>
+        <p>Распашные и откатные ворота, калитки с профнастилом, ковкой или штакетником. Рамы из профильной трубы.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20L24 8l18 12"/><path d="M10 20v18M38 20v18M24 26v12"/><path d="M6 40h36"/></svg></div>
+        <h3>Навесы и козырьки</h3>
+        <p>Каркасы навесов для авто и двора, козырьки над входом. Сварной каркас, покрытие — поликарбонат или профлист.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 40V16l8-6 8 6v24M24 40V22l8-5 8 5v18"/><path d="M5 40h38"/></svg></div>
+        <h3>Ограждения и перила</h3>
+        <p>Заборы и секции на металлокаркасе, перила для крыльца и лестниц, ограждения для веранды и балкона.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40h10v-8h8v-8h8v-8h8"/><path d="M6 40v-4M40 16v-6"/></svg></div>
+        <h3>Лестницы</h3>
+        <p>Стремянки, маршевые и винтовые лестницы на металлокаркасе, ступени из металла или дерева.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M26 6l6-3 13 13-3 6-8 2-12 12 2 8-6 3L5 42l3-6 8-2 12-12-2-8z" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="3"/></svg></div>
+        <h3>Ремонт и сварка</h3>
+        <p>Ремонт металлических конструкций, приваривание петель, навесов, усиление рам, восстановление сломанного.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="32" height="24" rx="2"/><path d="M8 20h32M14 14h6"/><path d="M16 32l-6 8M32 32l6 8M24 32v8"/></svg></div>
+        <h3>Изделия по чертежам</h3>
+        <p>Подставки, стойки, кронштейны, каркасы и нестандартные детали — по вашему чертежу, эскизу или фотографии.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КАК РАБОТАЕМ -->
+<section class="sect sect-dark" id="process">
+  <div class="wrap">
+    <span class="kicker">Порядок работы</span>
+    <h2>Как мы работаем</h2>
+    <p class="sub">Каждый шаг проговариваем заранее — вы всегда знаете, что происходит и сколько это стоит.</p>
+    <div class="steps">
+      <div class="step reveal"><h3>Заявка</h3><p>Вы оставляете заявку или звоните. Обсуждаем задачу: что нужно, где стоит, какие сроки.</p></div>
+      <div class="step reveal"><h3>Замер и расчёт</h3><p>Выезжаю на объект или делаю расчёт по вашим размерам. Согласовываем цену и материалы.</p></div>
+      <div class="step reveal"><h3>Изготовление</h3><p>Сварка, зачистка, покраска. Показываю фото хода работы по желанию.</p></div>
+      <div class="step reveal"><h3>Монтаж и сдача</h3><p>Устанавливаю конструкцию на объекте, проверяем результат вместе.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- О МАСТЕРЕ -->
+<section class="sect about" id="about">
+  <div class="wrap about-grid">
+    <div class="ic reveal" aria-hidden="true">
+      <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="260" rx="14" fill="#22262b"/>
+        <!-- мастерская: стол с деталью -->
+        <rect x="30" y="190" width="260" height="12" rx="3" fill="#3a4048"/>
+        <rect x="46" y="202" width="14" height="34" fill="#2c3138"/>
+        <rect x="260" y="202" width="14" height="34" fill="#2c3138"/>
+        <path d="M80 190 l40 -50 h60 l40 50 z" fill="url(#m2)"/>
+        <defs><linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5b636c"/><stop offset="100%" stop-color="#343a41"/></linearGradient></defs>
+        <circle cx="160" cy="122" r="26" fill="url(#m2)"/>
+        <circle cx="160" cy="122" r="12" fill="#22262b"/>
+        <!-- дуга от горелки -->
+        <circle cx="200" cy="150" r="22" fill="url(#m3)"/>
+        <defs><radialGradient id="m3"><stop offset="0%" stop-color="#fff"/><stop offset="40%" stop-color="#ff8a1e" stop-opacity=".8"/><stop offset="100%" stop-color="#ff8a1e" stop-opacity="0"/></radialGradient></defs>
+        <path d="M258 60 l-46 78" stroke="#8b9299" stroke-width="6" stroke-linecap="round"/>
+        <g stroke="#ffb35e" stroke-width="2.2" stroke-linecap="round">
+          <line x1="198" y1="148" x2="164" y2="128"/><line x1="202" y1="148" x2="238" y2="126"/>
+          <line x1="200" y1="154" x2="170" y2="176"/><line x1="204" y1="154" x2="234" y2="174"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <span class="kicker">О мастере</span>
+      <h2>Привет! Я — [имя]</h2>
+      <p>[Опыт работы: сколько лет варю, где учился или работал. Например: варю с 20XX года, работал на производстве / сварщик N-го разряда.]</p>
+      <p>Берусь и за мелкий ремонт, и за большие конструкции: от замены петли на калитке до навеса на два авто. Считаю честно — назову цену после замера и она не вырастет по ходу работы без вашего согласия.</p>
+      <ul>
+        <li>[Укажите своё: например, работа по договору]</li>
+        <li>[Укажите своё: например, свои материалы или материалы заказчика]</li>
+        <li>[Укажите своё: например, гарантия на сварные швы — срок]</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ЦЕНЫ -->
+<section class="sect" id="price" style="padding-top:20px">
+  <div class="wrap">
+    <span class="kicker">Цены</span>
+    <h2>Сколько стоит</h2>
+    <p class="sub">Итоговая цена зависит от размеров, металла и отделки. Ниже — ориентир по видам работ: точную сумму назову после замера или по вашим размерам.</p>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>Вид работ</th><th>Ориентир по цене</th><th>Срок изготовления</th></tr></thead>
+        <tbody>
+          <tr><td>Калитка</td><td class="price">от [цена] ₽</td><td>[срок]</td></tr>
+          <tr><td>Ворота распашные</td><td class="price">от [цена] ₽</td><td>[срок]</td></tr>
+          <tr><td>Навес для авто</td><td class="price">от [цена] ₽</td><td>[срок]</td></tr>
+          <tr><td>Ограждение / перила (за метр)</td><td class="price">от [цена] ₽</td><td>[срок]</td></tr>
+          <tr><td>Мелкий ремонт (выезд)</td><td class="price">от [цена] ₽</td><td>по договорённости</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="price-note">В цены входят сварка, зачистка и покраска каркаса — уточняйте при расчёте. Точную стоимость назову после замера, и она не меняется без вашего согласия.</p>
+  </div>
+</section>
+
+<!-- ВОПРОСЫ -->
+<section class="sect" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">Вопросы</span>
+    <h2>Частые вопросы</h2>
+    <p class="sub">Не нашли ответ — напишите, отвечу лично.</p>
+    <div class="reveal">
+      <details>
+        <summary>Выезжаете ли вы на замер?</summary>
+        <p>Да, выезд и замер — часть расчёта. Если объект рядом, приезжаю сам; если далеко — можно начать с расчёта по вашим размерам и фотографиям.</p>
+      </details>
+      <details>
+        <summary>Материалы покупаете вы или я?</summary>
+        <p>Как удобно вам. Могу закупить металл и комплектующие со своей наценкой или посчитать по вашим материалам — оба варианта обсуждаем на расчёте.</p>
+      </details>
+      <details>
+        <summary>Сможете сделать по фото с интернета?</summary>
+        <p>Да, по фотографии или эскизу. Снял размеры по фото — уточню пропорции и повторю конструкцию с учётом вашего места установки.</p>
+      </details>
+      <details>
+        <summary>Что входит в цену сварки?</summary>
+        <p>Сварные швы, зачистка и покраска каркаса, если иное не оговорено. Обсуждаем на расчёте и фиксируем в договорённости.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ЗАЯВКА -->
+<section class="sect sect-dark" id="order">
+  <div class="wrap">
+    <span class="kicker">Заявка</span>
+    <h2>Оставьте заявку</h2>
+    <p class="sub">Опишите задачу — отвечу в течение дня и предложу вариант с расчётом.</p>
+    <form class="form-grid" id="form" novalidate>
+      <div class="field"><label for="f-name">Ваше имя</label><input id="f-name" type="text" autocomplete="name" required placeholder="Как к вам обращаться"></div>
+      <div class="field"><label for="f-phone">Телефон или мессенджер</label><input id="f-phone" type="text" autocomplete="tel" required placeholder="Телефон, WhatsApp, Telegram — что удобно"></div>
+      <div class="field full"><label for="f-task">Что нужно сделать</label><textarea id="f-task" rows="4" placeholder="Например: откатные ворота 4 метра, нужно до апреля"></textarea></div>
+      <div class="form-foot">
+        <button class="btn btn-solid" type="submit">Отправить заявку</button>
+        <p class="form-hint">Нажимая кнопку, вы соглашаетесь на обработку контактных данных для связи по заявке.</p>
+      </div>
+      <div id="result" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section class="sect" id="contacts">
+  <div class="wrap">
+    <span class="kicker">Контакты</span>
+    <h2>Свяжитесь со мной</h2>
+    <p class="sub">Позвоните или напишите — обсудим задачу даже по фотографии.</p>
+    <div class="contact-grid">
+      <div class="contact reveal"><div class="lbl">Телефон</div><div class="val">[телефон]</div></div>
+      <div class="contact reveal"><div class="lbl">Почта</div><div class="val"><a href="mailto:[почта]">[почта]</a></div></div>
+      <div class="contact reveal"><div class="lbl">Район работы</div><div class="val">[город и регион]</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Сварочные работы и металлоизделия · [город]</span>
+    <span>Сайт сделан на заказ · 2026</span>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+
+// плавное появление блоков
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// форма: собираем заявку и показываем подтверждение
+const form = document.getElementById('form');
+const result = document.getElementById('result');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const task = document.getElementById('f-task').value.trim();
+  if (!name || !phone) {
+    result.textContent = 'Пожалуйста, укажите имя и телефон или мессенджер.';
+    result.classList.add('show');
+    return;
+  }
+  const text = 'Заявка с сайта\nИмя: ' + name + '\nСвязь: ' + phone + '\nЗадача: ' + (task || '—');
+  result.textContent = 'Заявка собрана, ' + name + '! Скопируйте её и отправьте на [почта] или в мессенджер.';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = 'Скопировать заявку';
+  btn.addEventListener('click', () => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => { btn.textContent = 'Скопировано'; },
+        () => { btn.textContent = 'Выделите текст вручную'; });
+    } else { btn.textContent = 'Выделите текст вручную'; }
+  });
+  result.appendChild(btn);
+  result.classList.add('show');
+});
+</script>
+</body>
+</html>
